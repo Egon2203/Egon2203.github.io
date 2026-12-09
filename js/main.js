@@ -1,58 +1,7 @@
-/* Egon — personal CV. A little JavaScript: theme toggle, copy email,
-   print button, gentle scroll reveal and the footer year. */
+/* Egon — personal CV. A little JavaScript: copy email, print button,
+   gentle scroll reveal and the footer year. */
 (function () {
   "use strict";
-
-  var root = document.documentElement;
-  var THEME_KEY = "theme";
-  var THEME_COLORS = { light: "#fbf7f1", dark: "#1b1815" };
-
-  /* ---------- Light / dark theme ---------- */
-  var themeToggle = document.querySelector("[data-theme-toggle]");
-  var themeColorMeta = document.querySelector('meta[name="theme-color"]');
-  var systemDark = window.matchMedia("(prefers-color-scheme: dark)");
-
-  function savedTheme() {
-    try {
-      var value = localStorage.getItem(THEME_KEY);
-      return value === "light" || value === "dark" ? value : null;
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function applyTheme(theme) {
-    root.setAttribute("data-theme", theme);
-    if (themeToggle) {
-      themeToggle.setAttribute("aria-pressed", String(theme === "dark"));
-    }
-    if (themeColorMeta) {
-      themeColorMeta.setAttribute("content", THEME_COLORS[theme]);
-    }
-  }
-
-  applyTheme(savedTheme() || (systemDark.matches ? "dark" : "light"));
-
-  if (themeToggle) {
-    themeToggle.addEventListener("click", function () {
-      var next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
-      applyTheme(next);
-      try {
-        localStorage.setItem(THEME_KEY, next);
-      } catch (error) {
-        /* Private mode: the choice just won't be remembered. */
-      }
-    });
-  }
-
-  /* Follow the system setting until the visitor picks a theme themselves. */
-  if (systemDark.addEventListener) {
-    systemDark.addEventListener("change", function (event) {
-      if (!savedTheme()) {
-        applyTheme(event.matches ? "dark" : "light");
-      }
-    });
-  }
 
   /* ---------- Print / save as PDF ---------- */
   var printButton = document.querySelector("[data-print]");

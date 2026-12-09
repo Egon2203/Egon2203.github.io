@@ -12,8 +12,10 @@
   font-display: swap;
 }
 
-/* ---------- Theme: light (default) ---------- */
+/* ---------- Colours and sizes ---------- */
 :root {
+  color-scheme: only light;
+
   --bg: #fbf7f1;
   --surface: #fffdfa;
   --ink: #2a2521;
@@ -45,55 +47,6 @@
   --wrap: 48rem;
 }
 
-/* ---------- Theme: dark ----------
-   The same values are listed twice on purpose: once for visitors without
-   JavaScript (system setting), once for the toggle button. */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme]) {
-    --bg: #1b1815;
-    --surface: #25211d;
-    --ink: #f4eee6;
-    --muted: #b5aa9d;
-    --line: #3a342e;
-    --accent: #f08a62;
-    --accent-text: #f5a07e;
-    --on-accent: #1b1815;
-    --peach: #3b2a22;
-    --peach-ink: #f9c9b1;
-    --sage: #22332a;
-    --sage-ink: #bfe3cc;
-    --butter: #f3cf73;
-    --chip-bg: rgba(255, 255, 255, 0.08);
-    --contact-bg: #25211d;
-    --contact-ink: #f4eee6;
-    --contact-muted: #b5aa9d;
-    --contact-line: rgba(244, 238, 230, 0.22);
-    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.28);
-  }
-}
-
-:root[data-theme="dark"] {
-  --bg: #1b1815;
-  --surface: #25211d;
-  --ink: #f4eee6;
-  --muted: #b5aa9d;
-  --line: #3a342e;
-  --accent: #f08a62;
-  --accent-text: #f5a07e;
-  --on-accent: #1b1815;
-  --peach: #3b2a22;
-  --peach-ink: #f9c9b1;
-  --sage: #22332a;
-  --sage-ink: #bfe3cc;
-  --butter: #f3cf73;
-  --chip-bg: rgba(255, 255, 255, 0.08);
-  --contact-bg: #25211d;
-  --contact-ink: #f4eee6;
-  --contact-muted: #b5aa9d;
-  --contact-line: rgba(244, 238, 230, 0.22);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 26px rgba(0, 0, 0, 0.28);
-}
-
 /* ---------- Base ---------- */
 *,
 *::before,
@@ -117,7 +70,6 @@ body {
   font-size: 1.0625rem;
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
-  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
 h1,
@@ -276,16 +228,6 @@ svg.icon-fill {
 .icon-btn:hover {
   transform: translateY(-2px);
   border-color: var(--accent);
-}
-
-/* Moon in light mode, sun in dark mode. */
-.icon-sun,
-[data-theme="dark"] .icon-moon {
-  display: none;
-}
-
-[data-theme="dark"] .icon-sun {
-  display: block;
 }
 
 /* ---------- Hero ---------- */
@@ -856,14 +798,13 @@ svg.icon-fill {
 }
 
 /* ---------- Print / save as PDF ----------
-   Always prints in the light colours, on a single A4 or Letter page. */
+   Fits on a single A4 or Letter page. */
 @media print {
   @page {
     margin: 12mm 14mm;
   }
 
-  :root,
-  :root[data-theme="dark"] {
+  :root {
     --bg: #ffffff;
     --surface: #ffffff;
     --ink: #1f1b18;
